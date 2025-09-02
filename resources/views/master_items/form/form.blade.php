@@ -1,4 +1,4 @@
-<form method="POST">
+<form method="POST" action="{{ url('master-items/form-submit/' . $method . '/' . ($item->id ?? 0)) }}" enctype="multipart/form-data">
     @csrf
     @if($method == 'edit')
     <div class="form-group">
@@ -46,6 +46,31 @@
             <optio @if($selected == 'Umum') selected @endif>Umum</option>
             <optio @if($selected == 'ATK') selected @endif>ATK</option>
         </select>
+    </div>
+
+    <div class="form-group">
+        <label>Kategori</label>
+        <select class="form-control" name="kategori_items[]" multiple>
+            @php
+                $selected_kategori = [];
+                if (isset($item) && is_object($item) && $item->exists) {
+                    $selected_kategori = $item->kategoriItems->pluck('id')->toArray();
+                }
+            @endphp
+            @foreach(App\Models\KategoriItem::all() as $kategori)
+                <option value="{{ $kategori->id }}" @if(in_array($kategori->id, $selected_kategori)) selected @endif>{{ $kategori->nama }}</option>
+            @endforeach
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Foto</label>
+        <input type="file" class="form-control" name="foto" accept="image/*">
+        @if(!empty($item->foto))
+            <div class="mt-2">
+                <img src="{{ asset('storage/' . $item->foto) }}" alt="Foto Item" style="max-width: 200px; max-height: 200px;">
+            </div>
+        @endif
     </div>
 
     <button class="btn btn-primary mt-3">Submit</button>

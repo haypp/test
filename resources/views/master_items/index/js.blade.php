@@ -46,15 +46,28 @@
                     var kode = item.kode;
 
                     var html = `<a href="{{url('master-items/view/')}}/` + kode + `" class="btn btn-primary">View</a>`
-
-                    $.each(item, function(obj_name, obj_value) {
-                        if (obj_name == 'laba') return false;
-                        array_temp.push(obj_value)
-                    })
-                    array_temp.push(harga_jual)
-                    array_temp.push(item.supplier)
-                    array_temp.push(html)
-
+                    
+                    // Add data in the correct order matching table columns
+                    array_temp.push(item.kode);           // Column 1: Kode
+                    array_temp.push(item.nama);           // Column 2: Nama
+                    array_temp.push(item.jenis);          // Column 3: Jenis
+                    array_temp.push(item.harga_beli);     // Column 4: Harga Beli
+                    
+                    // Column 5: Harga Jual (calculated)
+                    array_temp.push(harga_jual);
+                    
+                    // Column 6: Supplier
+                    array_temp.push(item.supplier);
+                    
+                    // Column 7: Foto
+                    if (item.foto) {
+                        array_temp.push('<img src="' + '{{ asset('storage/') }}/' + item.foto + '" alt="Foto" style="max-width: 50px; max-height: 50px;">');
+                    } else {
+                        array_temp.push('');
+                    }
+                    
+                    // Column 8: View button
+                    array_temp.push(html);
 
                     dataTableObj.row.add(array_temp).draw(true);
                 });
